@@ -396,8 +396,8 @@ Supabase SQL Editor-এ নিচের migration-গুলো ক্রমা�
 3. `supabase/migrations/202611130001_teacher_section_rls.sql`
 4. `supabase/migrations/202611160001_home_page_content.sql`
 5. `supabase/migrations/202611160002_admin_dashboard_summary.sql`
-6. `supabase/migrations/202611160002_leadership_profiles.sql`
-7. `supabase/migrations/202611160003_finance_expenses.sql`
+6. `supabase/migrations/202611160003_finance_expenses.sql`
+7. `supabase/migrations/202611160004_leadership_profiles.sql`
 8. `supabase/migrations/202611190001_student_qr_tokens.sql`
 9. `supabase/migrations/202611190002_student_id_card_details.sql`
 10. `supabase/migrations/202611190003_student_photos_id_cards.sql`
@@ -424,3 +424,6 @@ Admin student list now supports search plus class/status filters and CSV export 
 
 ## Automatic student ID generation (30 November 2026)
 New student records can leave the Student ID field blank. Migration `202611300001_student_code_generation.sql` assigns a unique `SGA-YYYY-NNNNNN` code inside PostgreSQL using a sequence and a before-insert trigger. Existing student IDs are preserved, and the browser no longer chooses or predicts IDs. Apply this migration before using the updated student form. The Admin insert requests the generated row back so the ID card/QR preview can open with the assigned ID. Live database behavior still requires verification in the connected Supabase project.
+
+
+**Migration version note:** leadership migration-টি dashboard summary migration-এর সঙ্গে একই version prefix (`202611160002`) ব্যবহার করছিল। Supabase CLI-তে version সংঘর্ষ এড়াতে SQL অপরিবর্তিত রেখে ফাইলটি `202611160004_leadership_profiles.sql` নামে রাখা হয়েছে। SQL idempotent (`create table if not exists`, policy replace, bucket upsert); আগে চালানো থাকলেও পুনরায় চালানো নিরাপদ হওয়ার কথা।

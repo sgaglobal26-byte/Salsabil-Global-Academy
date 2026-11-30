@@ -18,8 +18,8 @@ Supabase SQL Editor-এ নিচের migration-গুলো ক্রমা�
 3. `supabase/migrations/202611130001_teacher_section_rls.sql`
 4. `supabase/migrations/202611160001_home_page_content.sql`
 5. `supabase/migrations/202611160002_admin_dashboard_summary.sql`
-6. `supabase/migrations/202611160002_leadership_profiles.sql`
-7. `supabase/migrations/202611160003_finance_expenses.sql`
+6. `supabase/migrations/202611160003_finance_expenses.sql`
+7. `supabase/migrations/202611160004_leadership_profiles.sql`
 8. `supabase/migrations/202611190001_student_qr_tokens.sql`
 9. `supabase/migrations/202611190002_student_id_card_details.sql`
 10. `supabase/migrations/202611190003_student_photos_id_cards.sql`
@@ -75,3 +75,6 @@ values ('<ADMIN_AUTH_USER_UUID>', 'admin');
 
 ## স্বয়ংক্রিয় শিক্ষার্থী ID যাচাই
 চতুর্দশ migration সফলভাবে চালানোর পর Admin account দিয়ে `/admin.html` → **শিক্ষার্থী** বিভাগে একটি পরীক্ষামূলক রেকর্ড যোগ করুন। Student ID ঘরটি স্বয়ংক্রিয়; সংরক্ষণের পর তালিকায় `SGA-YYYY-NNNNNN` আকারের ID দেখা উচিত এবং নতুন ID card/QR preview খুলবে। একই সময়ে একাধিক Admin নতুন শিক্ষার্থী যোগ করলেও PostgreSQL sequence আলাদা ID দেয়। প্রথমে development/test project-এ যাচাই করুন; বাস্তব শিক্ষার্থীর তথ্য দিয়ে পরীক্ষা করবেন না। এই development run-এ Supabase database access না থাকায় migration বাস্তবে apply বা trigger execute করে দেখা হয়নি।
+
+
+**Migration version note:** leadership migration-টি dashboard summary migration-এর সঙ্গে একই version prefix (`202611160002`) ব্যবহার করছিল। Supabase CLI-তে version সংঘর্ষ এড়াতে SQL অপরিবর্তিত রেখে ফাইলটি `202611160004_leadership_profiles.sql` নামে রাখা হয়েছে। SQL idempotent (`create table if not exists`, policy replace, bucket upsert); আগে চালানো থাকলেও পুনরায় চালানো নিরাপদ হওয়ার কথা।
