@@ -54,7 +54,7 @@
 <input type="hidden" name="id">
 <div class="field"><label>শিক্ষার্থীর নাম *</label><input name="full_name" required placeholder="পূর্ণ নাম"></div>
 <div class="field"><label>শিক্ষার্থীর ছবি (JPG/PNG/WebP, সর্বোচ্চ 5MB)</label><input name="student_photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
-<div class="field"><label>শিক্ষার্থী আইডি *</label><input name="student_code" required placeholder="যেমন SGA-0001"></div>
+<div class="field"><label>শিক্ষার্থী আইডি (স্বয়ংক্রিয়)</label><input name="student_code" readonly aria-readonly="true" placeholder="সংরক্ষণের সময় তৈরি হবে"><small class="muted">ডেটাবেজ নিরাপদভাবে অনন্য আইডি তৈরি করবে। সম্পাদনার সময় আগের আইডি অপরিবর্তিত থাকবে।</small></div>
 <div class="field"><label>শ্রেণি *</label><select name="class_id" id="studentClass" required><option value="">শ্রেণি লোড হচ্ছে...</option></select></div>
 <div class="field"><label>শাখা</label><input name="section" placeholder="যেমন: A"></div>
 <div class="field"><label>জন্মতারিখ</label><input name="date_of_birth" type="date"></div>
@@ -648,7 +648,7 @@ studentForm.addEventListener('submit', async event => {
   }
   const payload = {
     qr_token: id ? undefined : crypto.randomUUID(),
-    student_code: String(fd.get('student_code')).trim(),
+    ...(id ? { student_code: String(fd.get('student_code') || '').trim() } : {}),
     full_name: String(fd.get('full_name')).trim(),
     class_id: fd.get('class_id'),
     section: String(fd.get('section') || '').trim() || null,
@@ -664,21 +664,32 @@ studentForm.addEventListener('submit', async event => {
     admission_date: fd.get('admission_date') || undefined,
     status: fd.get('status') || 'active'
   };
-  const result = id
-    ? await supabase.from('students').update(payload).eq('id', id)
-    : await supabase.from('students').insert(payload);
+  let result;
+  if (id) {
+    result = await supabase.from('students').update(payload).eq('id', id);
+  } else {
+    result = await supabase.from('students').insert(payload)
+      .select('id,student_code,full_name,class_id,section,father_name,student_phone,blood_group,photo_path,qr_token,academic_classes(name)')
+      .single();
+  }
   studentSaveBtn.disabled = false;
   studentSaveBtn.textContent = id ? 'পরিবর্তন সংরক্ষণ' : 'ডেটাবেজে সংরক্ষণ';
   if (result.error) {
-    studentMessage('সংরক্ষণ হয়নি: ' + result.error.message, true);
+    const message = result.error.code === '23505'
+      ? 'এই শিক্ষার্থী আইডি আগে থেকেই আছে। আবার চেষ্টা করুন।'
+      : result.error.message;
+    studentMessage('সংরক্ষণ হয়নি: ' + message, true);
     console.error('Student save error:', result.error);
     return;
   }
-  const createdStudentCode = payload.student_code;
+  const createdStudent = !id ? result.data : null;
   resetStudentForm();
   await loadStudents();
   toast(id ? 'শিক্ষার্থীর তথ্য আপডেট হয়েছে' : 'নতুন শিক্ষার্থী ডেটাবেজে যোগ হয়েছে');
-  if (!id) { const created = studentRows.find(row => row.student_code === createdStudentCode); if (created) showStudentIdCard(created); }
+  if (!id && createdStudent) {
+    const savedStudent = studentRows.find(row => row.id === createdStudent.id) || createdStudent;
+    showStudentIdCard(savedStudent);
+  }
 });
 function showStudentIdCard(s) {
   if (!window.QRCode) { studentMessage('QR Code লাইব্রেরি লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।', true); return; }

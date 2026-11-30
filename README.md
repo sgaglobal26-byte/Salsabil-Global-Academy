@@ -390,12 +390,23 @@ IMPORTANT: Use the institution's real identity and information. Do not invent ac
 
 The live project remains a static HTML site. Supabase Auth is currently used from the browser with a public publishable key and database Row Level Security (RLS); privileged teacher/parent account creation is handled by the server-side Supabase Edge Function `admin-create-user`. A full SSR/HttpOnly-cookie application session has not yet been implemented.
 
-Database migrations are stored in `supabase/migrations/`. Apply them in order:
-1. `202611120001_initial_school_management.sql`
-2. `202611120002_student_guardian_contact.sql`
-3. `202611130001_teacher_section_rls.sql`
-4. `202611160001_home_page_content.sql`
-5. `202611160002_admin_dashboard_summary.sql`
+Supabase SQL Editor-এ নিচের migration-গুলো ক্রমানুসারে চালান:
+1. `supabase/migrations/202611120001_initial_school_management.sql`
+2. `supabase/migrations/202611120002_student_guardian_contact.sql`
+3. `supabase/migrations/202611130001_teacher_section_rls.sql`
+4. `supabase/migrations/202611160001_home_page_content.sql`
+5. `supabase/migrations/202611160002_admin_dashboard_summary.sql`
+6. `supabase/migrations/202611160002_leadership_profiles.sql`
+7. `supabase/migrations/202611160003_finance_expenses.sql`
+8. `supabase/migrations/202611190001_student_qr_tokens.sql`
+9. `supabase/migrations/202611190002_student_id_card_details.sql`
+10. `supabase/migrations/202611190003_student_photos_id_cards.sql`
+11. `supabase/migrations/202611190004_teacher_attendance_reports.sql`
+12. `supabase/migrations/202611220001_monthly_recurring_invoices.sql`
+13. `supabase/migrations/202611220002_shareholder_income.sql`
+14. `supabase/migrations/202611300001_student_code_generation.sql`
+
+তৃতীয় migration শিক্ষককে নির্দিষ্ট section-এ সীমাবদ্ধ করে। চতুর্থ migration Home Page-এর সম্পাদনাযোগ্য content table তৈরি করে। পঞ্চম migration admin-only dashboard summary function তৈরি করে। পরের migration-গুলো leadership, finance, QR/ID card, student photo, teacher attendance, recurring invoice ও shareholder income সুবিধা যোগ করে। চতুর্দশ migration নতুন শিক্ষার্থীর ID ডেটাবেজের sequence ও trigger দিয়ে তৈরি করে; আগে থাকা ID অপরিবর্তিত থাকে। Migration প্রয়োগের আগে development project-এ পরীক্ষা করুন।
 
 The third migration adds teacher section assignments and scopes teacher access to assigned sections for student, attendance and result records. The account-creation form now calls the matching `admin-create-user` Edge Function and can assign a section. The fourth migration adds editable homepage content; the fifth adds the admin-only dashboard summary function.
 
@@ -409,3 +420,7 @@ The admin dashboard reads eight headline metrics from `sga_admin_dashboard_summa
 
 ## Student management filters and CSV export (23 November 2026)
 Admin student list now supports search plus class/status filters and CSV export of the currently filtered rows. Export includes contact details; protect downloaded files. See [Bengali admin guide](docs/admin-student-management-bn.md). The UI script passed a syntax compile check; live Supabase/browser behavior still requires manual verification.
+
+
+## Automatic student ID generation (30 November 2026)
+New student records can leave the Student ID field blank. Migration `202611300001_student_code_generation.sql` assigns a unique `SGA-YYYY-NNNNNN` code inside PostgreSQL using a sequence and a before-insert trigger. Existing student IDs are preserved, and the browser no longer chooses or predicts IDs. Apply this migration before using the updated student form. The Admin insert requests the generated row back so the ID card/QR preview can open with the assigned ID. Live database behavior still requires verification in the connected Supabase project.

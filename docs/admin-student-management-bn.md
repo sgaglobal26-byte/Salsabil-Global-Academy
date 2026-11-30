@@ -22,3 +22,14 @@ Export-এ শিক্ষার্থী ও অভিভাবকের যো
 - Inline Admin script syntax compile check করা হয়েছে।
 - Filter control, filter function, CSV button, UTF-8 BOM ও formula guard-এর static checks pass করেছে।
 - Supabase live data, browser download, role/RLS এবং mobile layout বাস্তব account দিয়ে যাচাই করা হয়নি; deployment পর manual QA প্রয়োজন।
+
+
+## স্বয়ংক্রিয় শিক্ষার্থী ID (৩০ নভেম্বর ২০২৬)
+- নতুন শিক্ষার্থী যোগ করার সময় Admin-কে আর Student ID লিখতে হবে না। ফর্মের ID ঘরটি read-only এবং database থেকে তৈরি হবে।
+- নতুন ID-এর ধরন: `SGA-YYYY-NNNNNN` (উদাহরণ: `SGA-2026-000001`)। উদাহরণটি শুধু format বোঝানোর জন্য; এটি কোনো বাস্তব শিক্ষার্থীর ID নয়।
+- PostgreSQL sequence concurrent insert সামলায়; আগে থাকা Student ID পরিবর্তন হয় না।
+- নতুন ID তৈরির জন্য `202611300001_student_code_generation.sql` migration আগে Supabase-এ চালাতে হবে। Migration ছাড়া নতুন ফর্মে student insert সফল হবে না, কারণ database-এর `student_code` কলাম বাধ্যতামূলক।
+- সফল insert-এর পর database থেকে তৈরি ID-সহ student row ফেরত নিয়ে ID card/QR preview দেখানো হয়।
+
+## যাচাইয়ের সীমা
+Admin HTML-এর পরিবর্তন ও migration SQL staticভাবে পরীক্ষা করা হয়েছে। Supabase project-এ migration apply, concurrent insert, RLS এবং বাস্তব ID card/QR preview এই run-এ live যাচাই করা হয়নি। প্রথমে development/test project-এ পরীক্ষা করুন।
