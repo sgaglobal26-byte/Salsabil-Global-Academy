@@ -33,7 +33,7 @@ begin
     raise exception 'প্রত্যাখ্যাত আবেদন সরাসরি অনুমোদন করা যাবে না' using errcode = '22023';
   end if;
 
-  insert into public.students (
+  insert into public.students as new_student (
     full_name, date_of_birth, class_id, status, admission_date
   ) values (
     v_application.student_name,
@@ -42,7 +42,7 @@ begin
     'active',
     current_date
   )
-  returning id, public.students.student_code
+  returning new_student.id, new_student.student_code
   into v_student_id, v_student_code;
 
   update public.admission_applications
