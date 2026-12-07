@@ -33,3 +33,20 @@ Export-এ শিক্ষার্থী ও অভিভাবকের যো
 
 ## যাচাইয়ের সীমা
 Admin HTML-এর পরিবর্তন ও migration SQL staticভাবে পরীক্ষা করা হয়েছে। Supabase project-এ migration apply, concurrent insert, RLS এবং বাস্তব ID card/QR preview এই run-এ live যাচাই করা হয়নি। প্রথমে development/test project-এ পরীক্ষা করুন।
+
+
+## ভর্তি আবেদন পর্যালোচনা ও অনুমোদন (৭ ডিসেম্বর ২০২৬)
+
+- Admin আবেদন তালিকায় আবেদনকারীর তথ্য, অবস্থা এবং ব্যক্তিগত Admin note দেখতে ও সম্পাদনা করতে পারবেন।
+- Pending/Under review আবেদন থেকে Rejected নির্বাচন করলে অবস্থা ও review metadata সংরক্ষিত হয়।
+- **অনুমোদন ও শিক্ষার্থী তৈরি** বোতাম `sga_approve_admission(uuid)` RPC চালায়। একই database transaction-এ আবেদনটি lock হয়, যাচাই হয়, নতুন active student record তৈরি হয় এবং আবেদন approved হয়।
+- Student ID database-এর বিদ্যমান auto-generation trigger থেকে আসে। একই আবেদন দ্বিতীয়বার অনুমোদন করলে RPC duplicate student তৈরি না করে error দেয়।
+- Guardian-এর Auth account বা guardian link এই ধাপে স্বয়ংক্রিয়ভাবে তৈরি হয় না; সেটি আলাদা যাচাইকৃত workflow।
+
+## প্রয়োজনীয় Supabase migration
+
+`202612070001_admission_approval_student_creation.sql` চালানোর আগে অবশ্যই `202611300001_student_code_generation.sql` চালানো থাকতে হবে। Migration-টি Admin role যাচাই করে; `anon`-কে RPC execute করতে দেওয়া হয় না।
+
+## যাচাইয়ের সীমা
+
+এই পরিবর্তনে HTML/JS handler ও SQL-এর static consistency পরীক্ষা করা হয়েছে। Supabase-এ migration প্রয়োগ, Admin RLS, transaction rollback, বাস্তব আবেদন approve এবং student row তৈরি এই run-এ live পরীক্ষা করা হয়নি। Development project-এ migration চালিয়ে একটি test application দিয়ে end-to-end পরীক্ষা করুন.
