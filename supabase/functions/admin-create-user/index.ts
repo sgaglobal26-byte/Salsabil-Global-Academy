@@ -78,7 +78,10 @@ Deno.serve(async (req) => {
   const phone = phoneDigits ? "+" + phoneDigits : null;
   const classId = String(input.class_id || "");
   const section = String(input.section || "").trim() || null;
-  const studentId = String(input.student_id || "");
+  const requestedStudentIds = Array.isArray(input.student_ids)
+    ? input.student_ids.map((value) => String(value || "")).filter(Boolean)
+    : [String(input.student_id || "")].filter(Boolean);
+  const studentIds = [...new Set(requestedStudentIds)];
 
   if (!["teacher", "parent"].includes(role)) return json(req, { error: "শুধু শিক্ষক বা অভিভাবক অ্যাকাউন্ট তৈরি করা যাবে।" }, 400);
   if (!fullName || fullName.length > 120) return json(req, { error: "নাম লিখুন (সর্বোচ্চ ১২০ অক্ষর)।" }, 400);
@@ -88,7 +91,7 @@ Deno.serve(async (req) => {
   if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) return json(req, { error: "সঠিক মোবাইল নম্বর লিখুন। বাংলাদেশি নম্বর 01XXXXXXXXX আকারে দিন।" }, 400);
   if (role === "parent" && phone && phone.length > 32) return json(req, { error: "মোবাইল নম্বরের দৈর্ঘ্য সঠিক নয়।" }, 400);
   if (role === "teacher" && (!uuidPattern.test(classId) || (section && section.length > 80))) return json(req, { error: "শ্রেণি বা সেকশনের তথ্য সঠিক নয়।" }, 400);
-  if (role === "parent" && !uuidPattern.test(studentId)) return json(req, { error: "শিক্ষার্থীর তথ্য সঠিক নয়।" }, 400);
+  if (role === "parent" && (!studentIds.length || studentIds.length > 20 || studentIds.some((id) => !uuidPattern.test(id)))) return json(req, { error: "এক থেকে ২০ জন বৈধ শিক্ষার্থী নির্বাচন করুন।" }, 400);
 
   const adminClient = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -98,8 +101,8 @@ Deno.serve(async (req) => {
     const { data: cls, error } = await adminClient.from("academic_classes").select("id").eq("id", classId).eq("is_active", true).maybeSingle();
     if (error || !cls) return json(req, { error: "নির্বাচিত শ্রেণি পাওয়া যায়নি।" }, 400);
   } else {
-    const { data: student, error } = await adminClient.from("students").select("id").eq("id", studentId).maybeSingle();
-    if (error || !student) return json(req, { error: "নির্বাচিত শিক্ষার্থী পাওয়া যায়নি।" }, 400);
+    const { data: students, error } = await adminClient.from("students").select("id").in("id", studentIds).eq("status", "active");
+    if (error || (students || []).length !== studentIds.length) return json(req, { error: "এক বা একাধিক শিক্ষার্থী পাওয়া যায়নি অথবা সক্রিয় নয়।" }, 400);
   }
 
   const authInput = {
@@ -132,7 +135,7 @@ Deno.serve(async (req) => {
 
   const linkResult = role === "teacher"
     ? await adminClient.from("teacher_assignments").insert({ teacher_user_id: userId, class_id: classId, section })
-    : await adminClient.from("student_guardians").insert({ user_id: userId, student_id: studentId, relationship: "guardian", is_primary: true });
+    : await adminClient.from("student_guardians").insert(studentIds.map((student_id, index) => ({ user_id: userId, student_id, relationship: String(input.relationship || "guardian").slice(0, 40), is_primary: index === 0 })));
 
   if (linkResult.error) {
     await cleanup();
