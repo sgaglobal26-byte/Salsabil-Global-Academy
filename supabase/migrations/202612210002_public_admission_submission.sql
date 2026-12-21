@@ -77,3 +77,8 @@ grant execute on function public.sga_submit_admission(text, date, uuid, text, te
 
 comment on function public.sga_submit_admission(text, date, uuid, text, text, text, text) is
 'Public admission intake with field validation and per-phone daily throttling; does not grant public access to application records.';
+
+-- Only active class names are public; student/application records remain private.
+drop policy if exists "active_classes_public_read" on public.academic_classes;
+create policy "active_classes_public_read" on public.academic_classes
+for select to anon using (is_active = true);
