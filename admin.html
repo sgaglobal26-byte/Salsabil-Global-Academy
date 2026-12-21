@@ -1363,36 +1363,49 @@ async function loadBusinessModules(){
 async function loadAdmissions(){
  const box=document.getElementById('admissionList');
  const {data,error}=await supabase.from('admission_applications')
-  .select('id,application_number,student_name,guardian_name,guardian_phone,status,admin_note,created_at,academic_classes(name)')
+  .select('id,application_number,student_name,date_of_birth,guardian_name,guardian_phone,address,previous_institution,status,admin_note,created_at,academic_classes(name)')
   .order('created_at',{ascending:false});
  if(error){box.textContent='আবেদন লোড হয়নি: '+error.message;return}
- box.innerHTML=(data||[]).length?'<table><thead><tr><th>Application ID</th><th>শিক্ষার্থী</th><th>শ্রেণি</th><th>অভিভাবক</th><th>মোবাইল</th><th>অবস্থা</th><th>Admin note</th><th>পর্যালোচনা</th></tr></thead><tbody>'+
-  data.map(x=>'<tr><td>'+escapeHtml(x.application_number)+'</td><td>'+escapeHtml(x.student_name)+'</td><td>'+escapeHtml(x.academic_classes?.name||'')+'</td><td>'+escapeHtml(x.guardian_name)+'</td><td>'+escapeHtml(x.guardian_phone)+'</td><td>'+escapeHtml(x.status)+'</td><td><input data-admission-note="'+x.id+'" aria-label="Admin note" value="'+escapeHtml(x.admin_note||'')+'" placeholder="পর্যালোচনা নোট" style="width:150px;padding:7px;border:1px solid #dce5de;border-radius:7px"></td><td>'+
-  (x.status==='approved'?'<span class="muted">শিক্ষার্থী রেকর্ড তৈরি হয়েছে</span>':x.status==='rejected'?'<span class="muted">প্রত্যাখ্যাত</span>':'<select data-admission-status="'+x.id+'"><option value="pending" '+(x.status==='pending'?'selected':'')+'>Pending</option><option value="under_review" '+(x.status==='under_review'?'selected':'')+'>Under review</option><option value="rejected">Rejected</option></select> <button class="btn" type="button" data-admission-approve="'+x.id+'" style="padding:7px 9px">অনুমোদন ও শিক্ষার্থী তৈরি</button>')+
-  '</td></tr>').join('')+'</tbody></table>':'<div class="empty">এখনো কোনো আবেদন নেই।</div>';
+ box.innerHTML=(data||[]).length?'<div class="tablewrap"><table><thead><tr><th>আবেদন</th><th>শিক্ষার্থী ও তথ্য</th><th>অভিভাবক</th><th>পর্যালোচনা নোট</th><th>অবস্থা ও কাজ</th></tr></thead><tbody>'+
+  data.map(x=>{
+   const locked=x.status==='approved';
+   const note=escapeHtml(x.admin_note||'');
+   return '<tr><td>'+escapeHtml(x.application_number||'—')+'<br><small>'+escapeHtml(x.created_at?new Date(x.created_at).toLocaleDateString('bn-BD'):'')+'</small></td>'+
+    '<td><b>'+escapeHtml(x.student_name)+'</b><br>'+escapeHtml(x.academic_classes?.name||'শ্রেণি নেই')+
+    '<br><small>জন্মতারিখ: '+escapeHtml(x.date_of_birth||'—')+'</small><br><small>পূর্ববর্তী প্রতিষ্ঠান: '+escapeHtml(x.previous_institution||'—')+'</small><br><small>ঠিকানা: '+escapeHtml(x.address||'—')+'</small></td>'+
+    '<td>'+escapeHtml(x.guardian_name||'—')+'<br>'+escapeHtml(x.guardian_phone||'—')+'</td>'+
+    '<td><textarea data-admission-note="'+x.id+'" aria-label="পর্যালোচনা নোট" maxlength="2000" rows="2" '+(locked?'disabled':'')+' style="min-width:170px;width:100%;padding:7px;border:1px solid #dce5de;border-radius:7px">'+note+'</textarea></td>'+
+    '<td>'+(locked?'<b>অনুমোদিত</b><br><small>শিক্ষার্থী রেকর্ড তৈরি হয়েছে</small>':
+     '<select data-admission-status="'+x.id+'" aria-label="আবেদনের অবস্থা"><option value="pending" '+(x.status==='pending'?'selected':'')+'>Pending</option><option value="under_review" '+(x.status==='under_review'?'selected':'')+'>Under review</option><option value="rejected" '+(x.status==='rejected'?'selected':'')+'>Rejected</option></select><br>'+
+     '<button class="btn secondary" type="button" data-admission-save="'+x.id+'" style="margin-top:6px;padding:7px 9px">পর্যালোচনা সংরক্ষণ</button> '+
+     (x.status==='rejected'?'':'<button class="btn" type="button" data-admission-approve="'+x.id+'" style="margin-top:6px;padding:7px 9px">অনুমোদন ও শিক্ষার্থী তৈরি</button>'))+
+    '</td></tr>';
+  }).join('')+'</tbody></table></div>':'<div class="empty">এখনো কোনো আবেদন নেই।</div>';
 
- box.querySelectorAll('[data-admission-status]').forEach(el=>el.onchange=async()=>{
-  const id=el.dataset.admissionStatus;
+ box.querySelectorAll('[data-admission-save]').forEach(button=>button.onclick=async()=>{
+  const id=button.dataset.admissionSave;
+  const status=box.querySelector('[data-admission-status="'+id+'"]')?.value;
   const note=box.querySelector('[data-admission-note="'+id+'"]')?.value.trim()||null;
-  const {data:userData}=await supabase.auth.getUser();
-  const {error}=await supabase.from('admission_applications').update({
-   status:el.value,admin_note:note,reviewed_by:userData.user.id,reviewed_at:new Date().toISOString()
-  }).eq('id',id);
-  document.getElementById('admissionMessage').textContent=error?'আবেদন আপডেট হয়নি: '+error.message:'আবেদনের অবস্থা ও নোট সংরক্ষিত হয়েছে।';
-  if(error) await loadAdmissions();
+  if(!status){document.getElementById('admissionMessage').textContent='আবেদনের অবস্থা নির্বাচন করুন।';return}
+  button.disabled=true;
+  const {error}=await supabase.rpc('sga_review_admission',{p_application_id:id,p_status:status,p_admin_note:note});
+  if(error){document.getElementById('admissionMessage').textContent='পর্যালোচনা সংরক্ষণ হয়নি: '+error.message;button.disabled=false;return}
+  document.getElementById('admissionMessage').textContent='আবেদনের অবস্থা ও নোট নিরাপদে সংরক্ষিত হয়েছে।';
+  await loadAdmissions();
  });
  box.querySelectorAll('[data-admission-approve]').forEach(button=>button.onclick=async()=>{
   if(!confirm('এই আবেদন অনুমোদন করে নতুন শিক্ষার্থী রেকর্ড তৈরি করবেন?'))return;
   button.disabled=true;button.textContent='তৈরি হচ্ছে...';
   const id=button.dataset.admissionApprove;
   const note=box.querySelector('[data-admission-note="'+id+'"]')?.value.trim()||null;
-  if(note){
-   const {error:noteError}=await supabase.from('admission_applications').update({admin_note:note}).eq('id',id);
-   if(noteError){document.getElementById('admissionMessage').textContent='নোট সংরক্ষণ হয়নি: '+noteError.message;button.disabled=false;button.textContent='অনুমোদন ও শিক্ষার্থী তৈরি';return}
+  const {error:reviewError}=await supabase.rpc('sga_review_admission',{p_application_id:id,p_status:'under_review',p_admin_note:note});
+  if(reviewError){
+   document.getElementById('admissionMessage').textContent='পর্যালোচনা নোট সংরক্ষণ হয়নি: '+reviewError.message;
+   button.disabled=false;button.textContent='অনুমোদন ও শিক্ষার্থী তৈরি';return;
   }
-  const {data,error}=await supabase.rpc('sga_approve_admission',{p_application_id:id});
-  if(error){
-   document.getElementById('admissionMessage').textContent='অনুমোদন হয়নি: '+error.message+' — প্রয়োজনীয় migration চালানো আছে কি না যাচাই করুন।';
+  const {data,error:approvalError}=await supabase.rpc('sga_approve_admission',{p_application_id:id});
+  if(approvalError){
+   document.getElementById('admissionMessage').textContent='অনুমোদন হয়নি: '+approvalError.message+' — প্রয়োজনীয় migration চালানো আছে কি না যাচাই করুন।';
    button.disabled=false;button.textContent='অনুমোদন ও শিক্ষার্থী তৈরি';return;
   }
   const result=Array.isArray(data)?data[0]:data;
