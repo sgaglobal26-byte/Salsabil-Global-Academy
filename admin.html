@@ -70,7 +70,31 @@
 <div class="field full" style="display:flex;gap:9px;align-items:center"><button class="btn" id="studentSaveBtn" type="submit">ডেটাবেজে সংরক্ষণ</button><button class="btn secondary" id="studentCancelBtn" type="button" style="display:none">সম্পাদনা বাতিল</button></div>
 <p class="muted field full" id="studentFormMessage">তথ্য Supabase ডেটাবেজে সংরক্ষিত হবে।</p>
 </form></div><div class="panel" style="margin-top:16px"><div class="panelhead"><h3>শিক্ষার্থীর তালিকা</h3><span class="muted" id="studentTotal">লোড হচ্ছে...</span></div><div class="toolbar" style="gap:8px;flex-wrap:wrap"><input id="studentSearch" type="search" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন" aria-label="শিক্ষার্থী খুঁজুন"><select id="studentFilterClass" aria-label="শ্রেণি অনুযায়ী ফিল্টার"><option value="">সব শ্রেণি</option></select><select id="studentFilterStatus" aria-label="অবস্থা অনুযায়ী ফিল্টার"><option value="">সব অবস্থা</option><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option><option value="graduated">উত্তীর্ণ</option><option value="transferred">স্থানান্তরিত</option></select><button class="btn secondary" id="studentExportBtn" type="button">⬇ CSV Export</button></div><p class="muted" style="font-size:12px;margin:6px 0">CSV-তে শিক্ষার্থী ও অভিভাবকের যোগাযোগের তথ্য থাকতে পারে। ফাইলটি নিরাপদে সংরক্ষণ করুন।</p><div class="tablewrap" id="studentTable"><div class="empty">Supabase থেকে তথ্য আনা হচ্ছে...</div></div></div></section>
-<section class="page" id="teachers"><div class="welcome"><div><h2>শিক্ষক ব্যবস্থাপনা</h2><p>ডেমো হিসেবে শিক্ষক তালিকা তৈরি করুন।</p></div></div><div class="panel"><h3>নতুন শিক্ষক</h3><form id="teacherForm" class="formrow" style="margin-top:15px"><div class="field"><label>শিক্ষকের নাম *</label><input name="name" required></div><div class="field"><label>বিষয় / দায়িত্ব</label><input name="subject" placeholder="যেমন: বাংলা"></div><div class="field"><label>মোবাইল</label><input name="phone"></div><div class="field full"><button class="btn">শিক্ষক সংরক্ষণ (এই ব্রাউজারে)</button></div></form></div><div class="panel" style="margin-top:16px"><h3>শিক্ষক তালিকা</h3><div class="tablewrap" id="teacherTable"></div></div></section><section class="page" id="accounts">
+<section class="page" id="teachers">
+<div class="welcome"><div><h2>শিক্ষক ব্যবস্থাপনা</h2><p>Supabase-এ সংরক্ষিত শিক্ষক প্রোফাইল ও শ্রেণি/বিষয়ভিত্তিক দায়িত্ব পরিচালনা করুন।</p></div><button class="btn secondary" id="refreshTeachersBtn" type="button">↻ হালনাগাদ</button></div>
+<div class="notice"><b>অ্যাকাউন্ট:</b> নতুন শিক্ষক লগইন তৈরি করতে “লগইন আইডি তৈরি” বিভাগ ব্যবহার করুন। এখানে বিদ্যমান শিক্ষক অ্যাকাউন্টের প্রোফাইল ও দায়িত্ব সম্পাদনা করা যাবে।</div>
+<div class="panel">
+<h3>শিক্ষক নির্বাচন ও প্রোফাইল</h3>
+<div class="formrow" style="margin-top:14px">
+<div class="field"><label for="managedTeacherSelect">শিক্ষক অ্যাকাউন্ট *</label><select id="managedTeacherSelect"><option value="">শিক্ষক লোড হচ্ছে...</option></select></div>
+<div class="field"><label for="managedTeacherName">পূর্ণ নাম</label><input id="managedTeacherName" maxlength="120"></div>
+<div class="field"><label for="managedTeacherPhone">মোবাইল</label><input id="managedTeacherPhone" type="tel" maxlength="24" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label>&nbsp;</label><button class="btn" id="saveTeacherProfileBtn" type="button">প্রোফাইল সংরক্ষণ</button></div>
+</div>
+<p class="muted" id="teacherManagementMessage" role="status" aria-live="polite">শিক্ষক অ্যাকাউন্টের তথ্য লোড হচ্ছে...</p>
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>শ্রেণি / বিষয় / শাখার দায়িত্ব</h3>
+<div class="formrow" style="margin-top:14px">
+<div class="field"><label for="teacherAssignClass">শ্রেণি *</label><select id="teacherAssignClass"><option value="">শ্রেণি নির্বাচন</option></select></div>
+<div class="field"><label for="teacherAssignSubject">বিষয়</label><select id="teacherAssignSubject"><option value="">বিষয় নির্দিষ্ট নয়</option></select></div>
+<div class="field"><label for="teacherAssignSection">শাখা (ঐচ্ছিক)</label><input id="teacherAssignSection" maxlength="80" placeholder="যেমন: A; ফাঁকা = পুরো শ্রেণি"></div>
+<div class="field"><label>&nbsp;</label><button class="btn" id="addTeacherAssignmentBtn" type="button">দায়িত্ব যোগ করুন</button></div>
+</div>
+<div class="tablewrap" id="teacherAssignmentsTable"><div class="empty">শিক্ষক নির্বাচন করুন।</div></div>
+</div>
+<div class="panel" style="margin-top:16px"><div class="panelhead"><h3>শিক্ষক তালিকা</h3><span class="muted" id="teacherManagedTotal">—</span></div><div class="tablewrap" id="teacherManagedTable"><div class="empty">লোড হচ্ছে...</div></div></div>
+</section><section class="page" id="accounts">
 <div class="welcome"><div><h2>শিক্ষক ও শিক্ষার্থীর লগইন আইডি তৈরি</h2><p>এখান থেকে শিক্ষক বা শিক্ষার্থী/অভিভাবকের জন্য ইমেইল অথবা মোবাইল নম্বর দিয়ে অ্যাকাউন্ট তৈরি করুন।</p></div></div>
 <div class="notice"><b>নিরাপত্তা:</b> শুধু Admin লগইন করা অবস্থায় অ্যাকাউন্ট তৈরি করা যাবে। পাসওয়ার্ড নিরাপদভাবে Supabase Auth-এ সংরক্ষিত হবে। অভিভাবকের অ্যাকাউন্ট শিক্ষার্থীর সঙ্গে, শিক্ষকের অ্যাকাউন্ট নির্বাচিত শ্রেণির সঙ্গে যুক্ত হবে।</div>
 <div class="panel">
@@ -240,9 +264,9 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('mobilemenu').onclick=()=>document.getElementById('side').classList.toggle('open');
 
-document.getElementById('teacherForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a=read('teachers');a.push({name:f.get('name'),subject:f.get('subject'),phone:f.get('phone')});write('teachers',a);e.target.reset();renderTeachers();renderDashboard();toast('ডেমো শিক্ষক যোগ হয়েছে')});
+// Teacher records are managed in Supabase by the authenticated admin module.
 function renderStudents(){ /* Supabase module renders the student list. */ }
-function renderTeachers(){const a=read('teachers');document.getElementById('teacherTable').innerHTML=a.length?'<table><thead><tr><th>নাম</th><th>বিষয়</th><th>মোবাইল</th></tr></thead><tbody>'+a.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.subject)+'</td><td>'+esc(s.phone)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">এখনো কোনো শিক্ষক নেই</div>'}
+function renderTeachers(){ /* Live teacher records load from Supabase in the admin module. */ }
 function renderNotices(){const a=read('notices');document.getElementById('noticeList').innerHTML=a.length?a.map(n=>'<div style="padding:12px;border-bottom:1px solid #e3eae5"><b>'+esc(n.title)+'</b><div class="muted">'+esc(n.date)+' · '+esc(n.body)+'</div></div>').join(''):'<div class="empty">কোনো ডেমো নোটিশ নেই</div>'}
 function renderDashboard(){ /* Live dashboard metrics are loaded from Supabase after admin verification. */ }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -426,6 +450,7 @@ async function loadAdminDashboard() {
 }
 window.sgaRefreshDashboard = loadAdminDashboard;
 document.getElementById('refreshDashboardBtn').addEventListener('click', loadAdminDashboard);
+document.querySelector('[data-page="teachers"]').addEventListener('click', () => { if (adminModulesInitialized) void loadTeacherManagement(); });
 
 async function verifyAdmin(session) {
   if (!session) { showLogin(); return; }
@@ -1673,6 +1698,108 @@ videoForm?.addEventListener('submit',async event=>{
  videoUploadBtn.disabled=false;videoUploadBtn.textContent='ভিডিও আপলোড করুন';
 });
 document.getElementById('refreshVideosBtn')?.addEventListener('click',loadSchoolVideos);
+
+
+const managedTeacherSelect = document.getElementById('managedTeacherSelect');
+const teacherManagementMessage = document.getElementById('teacherManagementMessage');
+let managedTeachers = [];
+let managedAssignments = [];
+let managedSubjects = [];
+function teacherManagementStatus(message, isError=false) {
+  teacherManagementMessage.textContent = message;
+  teacherManagementMessage.style.color = isError ? '#a32929' : '';
+}
+async function loadTeacherManagement() {
+  const table = document.getElementById('teacherManagedTable');
+  table.innerHTML = '<div class="empty">শিক্ষকের তথ্য লোড হচ্ছে...</div>';
+  const {data: roles, error: roleError} = await supabase.from('user_roles').select('user_id').eq('role','teacher');
+  if (roleError) { table.textContent='শিক্ষক তালিকা লোড হয়নি: '+roleError.message; teacherManagementStatus('শিক্ষক role তালিকা পাওয়া যায়নি।',true); return; }
+  const ids=[...new Set((roles||[]).map(x=>x.user_id))];
+  if (!ids.length) {
+    managedTeachers=[]; managedTeacherSelect.innerHTML='<option value="">কোনো শিক্ষক অ্যাকাউন্ট নেই</option>';
+    document.getElementById('teacherManagedTotal').textContent='০ জন';
+    table.innerHTML='<div class="empty"><b>এখনো শিক্ষক অ্যাকাউন্ট তৈরি হয়নি</b>“লগইন আইডি তৈরি” বিভাগ থেকে শিক্ষক অ্যাকাউন্ট তৈরি করুন।</div>';
+    document.getElementById('teacherAssignmentsTable').innerHTML='<div class="empty">শিক্ষক অ্যাকাউন্ট তৈরি হলে দায়িত্ব যোগ করতে পারবেন।</div>';
+    teacherManagementStatus('কোনো teacher role account পাওয়া যায়নি।'); return;
+  }
+  const [{data: profiles,error: profileError},{data: assignments,error: assignmentError}] = await Promise.all([
+    supabase.from('profiles').select('id,full_name,phone').in('id',ids).order('full_name'),
+    supabase.from('teacher_assignments').select('id,teacher_user_id,class_id,subject_id,section,academic_classes(name),subjects(name_bn)').in('teacher_user_id',ids)
+  ]);
+  if(profileError||assignmentError) {
+    table.textContent='তথ্য লোড হয়নি: '+(profileError?.message||assignmentError?.message);
+    teacherManagementStatus('profiles/teacher_assignments schema অথবা Admin RLS policy যাচাই করুন।',true); return;
+  }
+  managedTeachers=profiles||[]; managedAssignments=assignments||[];
+  const previous=managedTeacherSelect.value;
+  managedTeacherSelect.innerHTML='<option value="">শিক্ষক নির্বাচন করুন</option>'+managedTeachers.map(t=>'<option value="'+escapeHtml(t.id)+'">'+escapeHtml(t.full_name||'নাম নেই')+'</option>').join('');
+  if(managedTeachers.some(t=>t.id===previous)) managedTeacherSelect.value=previous;
+  const [{data: subjects,error: subjectError}] = await Promise.all([
+    supabase.from('subjects').select('id,name_bn').eq('is_active',true).order('name_bn')
+  ]);
+  if(subjectError) { managedSubjects=[]; teacherManagementStatus('বিষয় তালিকা লোড হয়নি: '+subjectError.message,true); }
+  else managedSubjects=subjects||[];
+  document.getElementById('teacherAssignClass').innerHTML='<option value="">শ্রেণি নির্বাচন</option>'+classRows.map(x=>'<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.name)+'</option>').join('');
+  document.getElementById('teacherAssignSubject').innerHTML='<option value="">বিষয় নির্দিষ্ট নয়</option>'+managedSubjects.map(x=>'<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.name_bn)+'</option>').join('');
+  document.getElementById('teacherManagedTotal').textContent=managedTeachers.length+' জন';
+  table.innerHTML='<table><thead><tr><th>শিক্ষক</th><th>মোবাইল</th><th>দায়িত্ব</th></tr></thead><tbody>'+managedTeachers.map(t=>{
+    const as=managedAssignments.filter(a=>a.teacher_user_id===t.id);
+    return '<tr><td>'+escapeHtml(t.full_name||'—')+'</td><td>'+escapeHtml(t.phone||'—')+'</td><td>'+escapeHtml(as.map(a=>(a.academic_classes?.name||'শ্রেণি')+(a.subjects?.name_bn?' · '+a.subjects.name_bn:'')+(a.section?' · '+a.section:'')).join(' | ')||'দায়িত্ব নির্ধারিত নয়')+'</td></tr>';
+  }).join('')+'</tbody></table>';
+  renderTeacherAssignments();
+  if(managedTeacherSelect.value) fillTeacherProfile();
+  teacherManagementStatus('Supabase থেকে '+managedTeachers.length+' জন শিক্ষক এবং '+managedAssignments.length+'টি দায়িত্ব লোড হয়েছে।');
+}
+function fillTeacherProfile() {
+  const t=managedTeachers.find(x=>x.id===managedTeacherSelect.value);
+  document.getElementById('managedTeacherName').value=t?.full_name||'';
+  document.getElementById('managedTeacherPhone').value=t?.phone||'';
+  renderTeacherAssignments();
+}
+function renderTeacherAssignments() {
+  const id=managedTeacherSelect.value, box=document.getElementById('teacherAssignmentsTable');
+  const rows=managedAssignments.filter(a=>a.teacher_user_id===id);
+  if(!id){box.innerHTML='<div class="empty">শিক্ষক নির্বাচন করুন।</div>';return}
+  if(!rows.length){box.innerHTML='<div class="empty">এই শিক্ষকের কোনো দায়িত্ব নির্ধারিত নেই।</div>';return}
+  box.innerHTML='<table><thead><tr><th>শ্রেণি</th><th>বিষয়</th><th>শাখা</th><th>কাজ</th></tr></thead><tbody>'+rows.map(a=>'<tr><td>'+escapeHtml(a.academic_classes?.name||'—')+'</td><td>'+escapeHtml(a.subjects?.name_bn||'নির্দিষ্ট নয়')+'</td><td>'+escapeHtml(a.section||'পুরো শ্রেণি')+'</td><td><button type="button" class="btn secondary" data-remove-teacher-assignment="'+escapeHtml(a.id)+'">দায়িত্ব বাদ</button></td></tr>').join('')+'</tbody></table>';
+  box.querySelectorAll('[data-remove-teacher-assignment]').forEach(btn=>btn.addEventListener('click',async()=>{
+    if(!confirm('এই শিক্ষকের দায়িত্বটি বাদ দেবেন?'))return;
+    btn.disabled=true;
+    const {error}=await supabase.from('teacher_assignments').delete().eq('id',btn.dataset.removeTeacherAssignment).eq('teacher_user_id',id);
+    if(error){teacherManagementStatus('দায়িত্ব বাদ যায়নি: '+error.message,true);btn.disabled=false;return}
+    await loadTeacherManagement();
+  }));
+}
+managedTeacherSelect.addEventListener('change',fillTeacherProfile);
+document.getElementById('refreshTeachersBtn').addEventListener('click',loadTeacherManagement);
+document.getElementById('saveTeacherProfileBtn').addEventListener('click',async()=>{
+  const id=managedTeacherSelect.value, full_name=document.getElementById('managedTeacherName').value.trim(), phone=document.getElementById('managedTeacherPhone').value.trim();
+  if(!id){teacherManagementStatus('আগে একজন শিক্ষক নির্বাচন করুন।',true);return}
+  if(full_name.length<2){teacherManagementStatus('শিক্ষকের নাম কমপক্ষে ২ অক্ষরের হতে হবে।',true);return}
+  if(phone && !/^[0-9+()\\s-]{7,24}$/.test(phone)){teacherManagementStatus('মোবাইল নম্বরের ফরম্যাট যাচাই করুন।',true);return}
+  const btn=document.getElementById('saveTeacherProfileBtn');btn.disabled=true;
+  const {error}=await supabase.from('profiles').update({full_name,phone:phone||null,updated_at:new Date().toISOString()}).eq('id',id);
+  btn.disabled=false;
+  if(error){teacherManagementStatus('প্রোফাইল সংরক্ষণ হয়নি: '+error.message,true);return}
+  await loadTeacherManagement();teacherManagementStatus('শিক্ষক প্রোফাইল সংরক্ষিত হয়েছে।');
+});
+document.getElementById('addTeacherAssignmentBtn').addEventListener('click',async()=>{
+  const teacher_user_id=managedTeacherSelect.value, class_id=document.getElementById('teacherAssignClass').value, subject_id=document.getElementById('teacherAssignSubject').value||null, section=document.getElementById('teacherAssignSection').value.trim()||null;
+  if(!teacher_user_id||!class_id){teacherManagementStatus('শিক্ষক ও শ্রেণি নির্বাচন করুন।',true);return}
+  if(section && section.length>80){teacherManagementStatus('শাখার নাম ৮০ অক্ষরের মধ্যে রাখুন।',true);return}
+  const btn=document.getElementById('addTeacherAssignmentBtn');btn.disabled=true;
+  let q=supabase.from('teacher_assignments').select('id').eq('teacher_user_id',teacher_user_id).eq('class_id',class_id);
+  q=section?q.eq('section',section):q.is('section',null);
+  q=subject_id?q.eq('subject_id',subject_id):q.is('subject_id',null);
+  const {data:existing,error:checkError}=await q.limit(1);
+  if(checkError){teacherManagementStatus('আগের দায়িত্ব যাচাই হয়নি: '+checkError.message,true);btn.disabled=false;return}
+  if(existing?.length){teacherManagementStatus('এই দায়িত্বটি আগে থেকেই যুক্ত আছে.',true);btn.disabled=false;return}
+  const {error}=await supabase.from('teacher_assignments').insert({teacher_user_id,class_id,subject_id,section});
+  btn.disabled=false;
+  if(error){teacherManagementStatus('দায়িত্ব যোগ হয়নি: '+error.message,true);return}
+  document.getElementById('teacherAssignSection').value='';
+  await loadTeacherManagement();teacherManagementStatus('শিক্ষকের দায়িত্ব সংরক্ষিত হয়েছে।');
+});
 
 async function initializeAdminModules() {
   if (adminModulesInitialized) {
