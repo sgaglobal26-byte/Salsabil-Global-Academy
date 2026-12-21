@@ -25,7 +25,15 @@ footer{background:#062f35;color:#dce9e2;padding:35px 0 20px}.foot{display:flex;j
 @media(max-width:900px){.links{display:none;position:absolute;top:84px;left:0;right:0;background:white;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.links.open{display:flex}.menu{display:block}.actions .btn{display:none}.hero-grid,.about,.contact-grid{grid-template-columns:1fr}.hero-logo{height:360px}.hero-logo img{width:540px;height:540px}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.brand img{width:48px;height:55px}.brand strong{font-size:15px}.nav{min-height:72px}.links{top:72px}.hero{padding:52px 0}.hero h1{font-size:36px}.hero p{font-size:16px}.stats{grid-template-columns:repeat(2,1fr);gap:18px}.stat:nth-child(2){border:0}section{padding:55px 0}.section-head h2,.about-copy h2{font-size:28px}.cards,.list-grid,.value-grid{grid-template-columns:1fr}.admission-box{align-items:flex-start;flex-direction:column}.admission-box h2{font-size:25px}.about-art{min-height:260px}}
 </style>
-</head>
+<style>
+.admission-form{margin-top:16px}.admission-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admission-form label{display:flex;flex-direction:column;gap:6px;color:var(--deep);font-weight:600;font-size:14px}
+.admission-form input,.admission-form select,.admission-form textarea{width:100%;min-width:0;border:1px solid #cfdcd2;border-radius:9px;padding:11px 12px;background:#fff;color:#203a33;font:inherit;font-weight:400}
+.admission-form input:focus,.admission-form select:focus,.admission-form textarea:focus{outline:2px solid #8db9a0;outline-offset:1px}
+.admission-form .wide{grid-column:1/-1}.admission-consent{display:flex!important;flex-direction:row!important;align-items:flex-start;margin:15px 0;font-weight:400!important}.admission-consent input{width:auto;margin-top:5px}
+#publicAdmissionMessage{min-height:22px;margin:10px 0 0;font-weight:600}
+@media(max-width:640px){.admission-fields{grid-template-columns:1fr}.admission-form .wide{grid-column:auto}}
+</style></head>
 <body>
 <div class="top"><div class="wrap"><span>📍 মির্জাপুর, টাঙ্গাইল, বাংলাদেশ</span><span>শিক্ষা হোক আধুনিক, জীবন হোক ইসলামিক</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img src="/sga-logo-web.jpg" alt="সালসাবিল গ্লোবাল একাডেমির লোগো"><span><strong>সালসাবিল গ্লোবাল একাডেমি</strong><small>SALSABIL GLOBAL ACADEMY</small></span></a>
@@ -43,7 +51,24 @@ footer{background:#062f35;color:#dce9e2;padding:35px 0 20px}.foot{display:flex;j
 <section class="values" id="features"><div class="wrap"><div class="section-head"><div class="kicker">WHY CHOOSE US</div><h2>কেন সালসাবিল গ্লোবাল একাডেমি?</h2><p>ইসলামি মূল্যবোধ, আধুনিক শিক্ষা ও শিক্ষার্থীর যত্ন—আমাদের অঙ্গীকার।</p></div><div class="value-grid"><div class="value"><b>🕌 ইসলামি মূল্যবোধভিত্তিক আধুনিক শিক্ষা</b><p>কুরআন, সুন্নাহ ও ইসলামি মূল্যবোধের সঙ্গে আধুনিক শিক্ষার সমন্বয়।</p></div><div class="value"><b>👨‍🏫 অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষক</b><p>যোগ্য, অভিজ্ঞ ও আদর্শবান শিক্ষক-শিক্ষিকার মাধ্যমে পাঠদানের প্রত্যয়।</p></div><div class="value"><b>🎓 বিশ্ববিদ্যালয়পড়ুয়া/প্রাক্তন শিক্ষার্থীদের সম্পৃক্ততার উদ্যোগ</b><p>জাহাঙ্গীরনগর বিশ্ববিদ্যালয়, ইসলামি বিশ্ববিদ্যালয় ও অন্যান্য পাবলিক বিশ্ববিদ্যালয়ের প্রাক্তন শিক্ষার্থীদের সম্পৃক্ততার উদ্যোগ।</p></div><div class="value"><b>💻 মাল্টিমিডিয়া ক্লাস</b><p>আধুনিক প্রযুক্তি ও মাল্টিমিডিয়া প্রজেক্টরের মাধ্যমে আকর্ষণীয় পাঠদান।</p></div><div class="value"><b>📚 দুর্বল শিক্ষার্থীদের বিশেষ সহায়তা</b><p>শিক্ষার্থীর দুর্বলতা শনাক্ত করে প্রয়োজন অনুযায়ী বিশেষ সহায়ক ক্লাস।</p></div><div class="value"><b>🏆 মেধাবী শিক্ষার্থীদের বৃত্তি</b><p>মেধাবী ও কৃতিত্বপূর্ণ শিক্ষার্থীদের উৎসাহিত করতে বৃত্তির ব্যবস্থা।</p></div><div class="value"><b>📹 নিরাপদ পরিবেশ</b><p>CCTV ক্যামেরার মাধ্যমে নিরাপত্তা ব্যবস্থা।</p></div><div class="value"><b>🌿 পরিচ্ছন্ন ও স্বাস্থ্যসম্মত ক্যাম্পাস</b><p>শিক্ষার্থীদের জন্য পরিচ্ছন্ন, সুন্দর ও শিক্ষাবান্ধব পরিবেশ।</p></div><div class="value"><b>👨‍👩‍👧 অভিভাবক-শিক্ষক যোগাযোগ</b><p>নিয়মিত অভিভাবক-শিক্ষক সভা ও শিক্ষার্থীর অগ্রগতি সম্পর্কে অবহিতকরণ।</p></div></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="kicker">LEARNING SUPPORT</div><h2>স্কুল/মাদরাসা থেকে আগত শিক্ষার্থীদের জন্য বিশেষ সহায়তা</h2><p>নতুন পরিবেশে এসে আপনার সন্তান যেন পিছিয়ে না পড়ে—শিক্ষার্থীর প্রয়োজন অনুযায়ী সহায়ক ক্লাসের ব্যবস্থা।</p></div><div class="list-grid"><div class="info-panel"><h3>বিশেষ সহায়ক বিষয়</h3><p>আরবি · ইংরেজি · গণিত</p></div><div class="info-panel"><h3>সহায়তার ধাপ</h3><p>দুর্বলতা নির্ণয় → বিশেষ সহায়ক ক্লাস → নিজ শ্রেণির উপযোগী করে গড়ে তোলা</p></div></div></div></section>
 <section class="soft"><div class="wrap"><div class="section-head"><div class="kicker">SAFE TRANSPORT</div><h2>🚌 নিজস্ব পরিবহন ব্যবস্থা</h2><p>নিরাপদ যাতায়াত, নিশ্চিন্ত অভিভাবক।</p></div><div class="info-panel"><p>সকালে শিক্ষার্থীদের বাসার কাছ থেকে সংগ্রহ এবং ক্লাস শেষে বিকেলে নিরাপদে বাসায় পৌঁছে দেওয়ার ব্যবস্থা। আদর্শ শিক্ষার সঙ্গে নিরাপত্তাও আমাদের অঙ্গীকার।</p></div></div></section>
-<section class="admission" id="admission"><div class="wrap"><div class="section-head"><div class="kicker">ADMISSION 2027</div><h2>ভর্তি সংক্রান্ত তথ্য</h2><p>সালসাবিল গ্লোবাল একাডেমিতে নতুন শিক্ষাবর্ষে ভর্তি কার্যক্রম।</p></div><div class="list-grid"><div class="info-panel"><h3>🗓️ গুরুত্বপূর্ণ তারিখ</h3><p><b>ভর্তি শুরু:</b> ১ নভেম্বর ২০২৬</p><p><b>ক্লাস শুরু:</b> ২ জানুয়ারি ২০২৭</p><p>প্রতিদিন অফিস চলাকালীন ভর্তি কার্যক্রম পরিচালিত হবে।</p></div><div class="info-panel"><h3>📄 প্রয়োজনীয় কাগজপত্র</h3><ul><li>জন্ম নিবন্ধনের ফটোকপি</li><li>শিক্ষার্থীর ২ কপি পাসপোর্ট সাইজ ছবি</li><li>পিতা-মাতার NID-এর ফটোকপি</li><li>পিতা-মাতার ১ কপি করে পাসপোর্ট সাইজ ছবি</li><li>অভিভাবকের মোবাইল নম্বর</li></ul></div><div class="info-panel"><h3>👕 ড্রেস কোড</h3><p><b>ছেলে:</b> সাদা টুপি + হালকা বাদামি পাঞ্জাবি-পায়জামা</p><p><b>মেয়ে:</b> সাদা হিজাব + হালকা বাদামি বোরকা</p><p><b>জুতা:</b> সাদা কেডস</p></div><div class="info-panel"><h3>📞 ভর্তি বিষয়ে যোগাযোগ</h3><p>মোবাইল: ০১৮০৫৮৩৯৮১৪, ০১৮০৫৮৩৯৮১৫, ০১৮০৫৮৩৯৮১৬</p><a class="btn" href="tel:+8801805839814">এখনই ফোন করুন</a></div></div></div></section>
+<section class="admission" id="admission"><div class="wrap"><div class="section-head"><div class="kicker">ADMISSION 2027</div><h2>ভর্তি সংক্রান্ত তথ্য</h2><p>সালসাবিল গ্লোবাল একাডেমিতে নতুন শিক্ষাবর্ষে ভর্তি কার্যক্রম।</p></div><div class="list-grid"><div class="info-panel"><h3>🗓️ গুরুত্বপূর্ণ তারিখ</h3><p><b>ভর্তি শুরু:</b> ১ নভেম্বর ২০২৬</p><p><b>ক্লাস শুরু:</b> ২ জানুয়ারি ২০২৭</p><p>প্রতিদিন অফিস চলাকালীন ভর্তি কার্যক্রম পরিচালিত হবে।</p></div><div class="info-panel"><h3>📄 প্রয়োজনীয় কাগজপত্র</h3><ul><li>জন্ম নিবন্ধনের ফটোকপি</li><li>শিক্ষার্থীর ২ কপি পাসপোর্ট সাইজ ছবি</li><li>পিতা-মাতার NID-এর ফটোকপি</li><li>পিতা-মাতার ১ কপি করে পাসপোর্ট সাইজ ছবি</li><li>অভিভাবকের মোবাইল নম্বর</li></ul></div><div class="info-panel"><h3>👕 ড্রেস কোড</h3><p><b>ছেলে:</b> সাদা টুপি + হালকা বাদামি পাঞ্জাবি-পায়জামা</p><p><b>মেয়ে:</b> সাদা হিজাব + হালকা বাদামি বোরকা</p><p><b>জুতা:</b> সাদা কেডস</p></div><div class="info-panel"><h3>📞 ভর্তি বিষয়ে যোগাযোগ</h3><p>মোবাইল: ০১৮০৫৮৩৯৮১৪, ০১৮০৫৮৩৯৮১৫, ০১৮০৫৮৩৯৮১৬</p><a class="btn" href="tel:+8801805839814">এখনই ফোন করুন</a></div></div></div><div class="info-panel" style="margin-top:22px" id="online-admission">
+<h3>📝 অনলাইনে ভর্তি আবেদন</h3>
+<p>নিচের তথ্যগুলো পূরণ করে আবেদন পাঠান। আবেদন জমা হলে প্রতিষ্ঠান কর্তৃপক্ষ পর্যালোচনা করবেন। আবেদন পাঠানো মানেই ভর্তি নিশ্চিত নয়।</p>
+<form id="publicAdmissionForm" class="admission-form" novalidate>
+<div class="admission-fields">
+<label>শিক্ষার্থীর পূর্ণ নাম *<input name="student_name" required minlength="2" maxlength="120" autocomplete="name" placeholder="শিক্ষার্থীর নাম"></label>
+<label>জন্মতারিখ<input name="date_of_birth" type="date" max="${new Date().toISOString().slice(0,10)}"></label>
+<label>যে শ্রেণিতে ভর্তি হতে ইচ্ছুক *<select name="applying_class_id" id="publicAdmissionClass" required><option value="">শ্রেণি লোড হচ্ছে...</option></select></label>
+<label>অভিভাবকের নাম *<input name="guardian_name" required minlength="2" maxlength="120" placeholder="পিতা/মাতা/অভিভাবকের নাম"></label>
+<label>অভিভাবকের মোবাইল *<input name="guardian_phone" type="tel" required inputmode="tel" maxlength="18" placeholder="01XXXXXXXXX"></label>
+<label>পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান<input name="previous_institution" maxlength="200" placeholder="প্রযোজ্য হলে লিখুন"></label>
+<label class="wide">বর্তমান ঠিকানা<textarea name="address" maxlength="500" rows="3" placeholder="গ্রাম/এলাকা, ডাকঘর, উপজেলা, জেলা"></textarea></label>
+</div>
+<label class="admission-consent"><input type="checkbox" name="consent" required> আমি নিশ্চিত করছি যে দেওয়া তথ্যগুলো যথাসম্ভব সঠিক এবং ভর্তি সংক্রান্ত যোগাযোগের জন্য অভিভাবকের মোবাইল নম্বর ব্যবহার করা যাবে।</label>
+<button class="btn" id="publicAdmissionSubmit" type="submit">ভর্তি আবেদন জমা দিন</button>
+<p id="publicAdmissionMessage" role="status" aria-live="polite"></p>
+</form>
+</div></section>
 <section class="faq" id="faq"><div class="wrap"><div class="section-head"><div class="kicker">PARENTS' QUESTIONS</div><h2>অভিভাবকদের সাধারণ জিজ্ঞাসা</h2><p>ভর্তি ও শিক্ষা ব্যবস্থা সম্পর্কে কয়েকটি সাধারণ প্রশ্নের উত্তর।</p></div><details><summary>স্কুল থেকে সরাসরি এখানে ভর্তি হতে পারবে নাকি?</summary><p>হ্যাঁ, আমাদের শিক্ষা ব্যবস্থা সাধারণ শিক্ষা ব্যবস্থার সমন্বয়ে তৈরি।</p></details><details><summary>কেন স্কুল থেকে আপনাদের কাছে দিবো?</summary><p>আমাদের এখানে আসলে আপনার সন্তান সহিহ-শুদ্ধ কোরআন তিলাওয়াতের পাশাপাশি বাংলা ও ইংরেজি শিখবে।</p></details><details><summary>স্কুলের রেজিস্ট্রেশন দিয়ে কি সালসাবিল গ্লোবাল একাডেমিতে ভর্তি হতে পারবে?</summary><p>স্কুল ও মাদরাসার রেজিস্ট্রেশন একই—এমন তথ্য প্রতিষ্ঠান থেকে দেওয়া হয়েছে। ভর্তি বা স্থানান্তরের ক্ষেত্রে প্রযোজ্য নিয়ম ও কাগজপত্র অফিসে যাচাই করে নিন।</p></details></div></section>
 <section id="home-managed-content" class="soft"><div class="wrap"><div class="section-head"><div class="kicker">SALSABIL GLOBAL ACADEMY</div><h2>প্রতিষ্ঠানের বিস্তারিত তথ্য</h2><p>অফিসিয়াল তথ্য ও বিজ্ঞপ্তি</p></div><div id="managedHomeSections" class="cards"><div class="empty">প্রতিষ্ঠানের তথ্য লোড হচ্ছে...</div></div></div></section>
 <section id="videos" class="soft"><div class="wrap"><div class="section-head"><div class="kicker">VIDEO GALLERY</div><h2>ভিডিও গ্যালারি</h2><p>সালসাবিল গ্লোবাল একাডেমির কার্যক্রম ও শিক্ষামূলক ভিডিও।</p></div><div id="schoolVideoGallery" class="cards"><p>ভিডিও লোড হচ্ছে...</p></div></div></section>
@@ -80,4 +105,27 @@ if(error){root.innerHTML='<p>ভিডিও গ্যালারি পরে 
 else if(data?.length){root.innerHTML=data.map(v=>{const url=db.storage.from('school-videos').getPublicUrl(v.storage_path).data.publicUrl;return '<article class="card" style="padding:14px"><video controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#102a43;border-radius:10px" aria-label="'+esc(v.title_bn)+'"><source src="'+esc(url)+'" type="'+esc(v.mime_type)+'">আপনার ব্রাউজার ভিডিও চালাতে পারছে না।</video><h3>'+esc(v.title_bn)+'</h3>'+(v.title_en?'<p><b>'+esc(v.title_en)+'</b></p>':'')+(v.description_bn?'<p style="white-space:pre-line">'+esc(v.description_bn)+'</p>':'')+'</article>'}).join('')}
 else{root.innerHTML='<p>নতুন ভিডিও শিগগিরই প্রকাশ করা হবে।</p>'}
 </script>
-</body></html>
+<script type="module">
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
+const db=createClient('https://qzblmxcbgmdwkdmfsvuj.supabase.co','sb_publishable_H7aYU2ThzGoXQnSVZTPO2w_PL3WZWsF');
+const form=document.getElementById('publicAdmissionForm');
+const classSelect=document.getElementById('publicAdmissionClass');
+const message=document.getElementById('publicAdmissionMessage');
+const submit=document.getElementById('publicAdmissionSubmit');
+const {data:classes,error:classError}=await db.from('academic_classes').select('id,name').eq('is_active',true).order('sort_order');
+if(classError){classSelect.innerHTML='<option value="">শ্রেণির তালিকা পাওয়া যায়নি</option>';message.textContent='শ্রেণির তালিকা লোড হয়নি। অনুগ্রহ করে অফিসে যোগাযোগ করুন।';submit.disabled=true}
+else{classSelect.innerHTML='<option value="">শ্রেণি নির্বাচন করুন</option>'+(classes||[]).map(c=>'<option value="'+c.id+'">'+String(c.name).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))+'</option>').join('')}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();message.textContent='';
+ if(!form.reportValidity())return;
+ const values=new FormData(form);
+ if(!values.get('consent')){message.textContent='আবেদন পাঠাতে সম্মতিসূচক ঘরে টিক দিন।';return}
+ const payload={p_student_name:String(values.get('student_name')||'').trim(),p_date_of_birth:values.get('date_of_birth')||null,p_applying_class_id:values.get('applying_class_id'),p_guardian_name:String(values.get('guardian_name')||'').trim(),p_guardian_phone:String(values.get('guardian_phone')||'').trim(),p_previous_institution:String(values.get('previous_institution')||'').trim()||null,p_address:String(values.get('address')||'').trim()||null};
+ submit.disabled=true;submit.textContent='আবেদন পাঠানো হচ্ছে...';
+ const {data,error}=await db.rpc('sga_submit_admission',payload);
+ if(error){message.textContent='আবেদন জমা হয়নি: '+error.message+'। প্রয়োজনে অফিসে যোগাযোগ করুন।';submit.disabled=false;submit.textContent='ভর্তি আবেদন জমা দিন';return}
+ const result=Array.isArray(data)?data[0]:data;
+ form.reset();message.textContent='আপনার আবেদন গ্রহণ করা হয়েছে। আবেদন নম্বর: '+(result?.application_number||'সংরক্ষিত')+'। পরবর্তী যোগাযোগের জন্য নম্বরটি সংরক্ষণ করুন।';
+ submit.textContent='আবেদন জমা হয়েছে';
+});
+</script></body></html>
