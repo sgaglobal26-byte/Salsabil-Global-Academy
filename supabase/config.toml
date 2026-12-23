@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.admin-list-users]
 verify_jwt = false
+
+[functions.qolek-send-sms]
+verify_jwt = false
