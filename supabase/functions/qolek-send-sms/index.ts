@@ -26,9 +26,9 @@ function json(req: Request, body: unknown, status = 200) {
 }
 
 function normalizeBangladeshMobile(value: string) {
-  const digits = value.replace(/\\D/g, "");
-  if (/^01[3-9]\\d{8}$/.test(digits)) return "88" + digits;
-  if (/^8801[3-9]\\d{8}$/.test(digits)) return digits;
+  const digits = value.replace(/\D/g, "");
+  if (/^01[3-9]\d{8}$/.test(digits)) return "88" + digits;
+  if (/^8801[3-9]\d{8}$/.test(digits)) return digits;
   return null;
 }
 
@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
   const apiKey = Deno.env.get("QSMS_API_KEY");
   const apiSecret = Deno.env.get("QSMS_API_SECRET");
   const senderId = Deno.env.get("QSMS_DEFAULT_SENDER_ID");
-  const baseUrl = (Deno.env.get("QSMS_BASE_URL") || "https://api.qsms.com.bd/v2").replace(/\\/$/, "");
+  const baseUrl = (Deno.env.get("QSMS_BASE_URL") || "https://api.qsms.com.bd/v2").replace(/\/$/, "");
 
   if (!supabaseUrl || !anonKey || !serviceKey || !apiKey || !apiSecret || !senderId) {
     return json(req, { error: "SMS সার্ভারের configuration অসম্পূর্ণ। প্রতিষ্ঠানের দায়িত্বপ্রাপ্ত প্রতিনিধি Supabase Secrets যাচাই করবেন।" }, 503);
