@@ -78,3 +78,15 @@ values ('<ADMIN_AUTH_USER_UUID>', 'admin');
 
 
 **Migration version note:** leadership migration-টি dashboard summary migration-এর সঙ্গে একই version prefix (`202611160002`) ব্যবহার করছিল। Supabase CLI-তে version সংঘর্ষ এড়াতে SQL অপরিবর্তিত রেখে ফাইলটি `202611160004_leadership_profiles.sql` নামে রাখা হয়েছে। SQL idempotent (`create table if not exists`, policy replace, bucket upsert); আগে চালানো থাকলেও পুনরায় চালানো নিরাপদ হওয়ার কথা।
+
+## Qolek SMS log schema compatibility (২৮ ডিসেম্বর ২০২৬)
+
+কিছু ক্ষেত্রে SQL Editor-এ আগে তৈরি করা সহজ SMS log table-এ Edge Function-এর প্রয়োজনীয় `message_length`, `error_code` ও `created_by` কলাম থাকে না। তাই Function deploy করার আগে `202612280001_qolek_sms_logs_compat.sql` migration চালান। এটি অনুপস্থিত কলাম ও index যোগ করে; আগে থেকেই থাকলে পুনরায় যোগ করে না। SMS body বা API secret এই table-এ সংরক্ষণ করা হয় না।
+
+Qolek-এর API v2 documentation-এ base URL `https://api.qsms.com.bd/v2`, authentication header `X-API-KEY` ও `X-API-SECRET`, এবং `POST /sms/send` দেখানো হয়েছে। Provider-এর dashboard-এ API access ও অনুমোদিত Sender ID নিশ্চিত না করে বাস্তব SMS পাঠাবেন না। API credentials কেবল Supabase Edge Function Secrets-এ থাকবে।
+
+Function deploy করার জন্য project folder-এ Supabase CLI login ও project link সম্পন্ন করে:
+```bash
+supabase functions deploy qolek-send-sms --use-api
+```
+তারপর Edge Function Secrets-এ `QSMS_API_KEY`, `QSMS_API_SECRET`, `QSMS_DEFAULT_SENDER_ID` এবং প্রয়োজনে `QSMS_BASE_URL` যোগ করতে হবে। এই repository update নিজে থেকে Supabase database migration বা Edge Function deploy করে না।
